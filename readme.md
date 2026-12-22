@@ -22,8 +22,13 @@ The first run downloads the embedding model (about 90 MB).
 1. Extract text (PDF keeps page numbers).
 2. Split into 800-character chunks with 150 overlap.
 3. Embed with all-MiniLM-L6-v2 and index in FAISS. Each file is processed once and cached.
-4. Hybrid search: 70% semantic score + 30% keyword score, top 5 chunks.
+4. Hybrid search: 70% semantic score + 30% keyword score, top 5 chunks (up to 6 for follow-ups).
 5. Send those chunks to Groq and show the answer with its sources.
+
+## Asking questions
+- Pick one or more files in "Search in these documents". Leave it empty to search all.
+- Reply in the chat box to follow up or challenge an answer. "Clear chat" starts a new topic.
+- The last two exchanges are sent as conversation history. Changing the loaded files clears the chat.
 
 ## Limits
 - Google Drive links must be shared as "Anyone with the link". Do not do this with confidential files.
